@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width , initial-scale=1.0" name="viewport" />
+        <title>콘텐츠 라이브러리</title>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+        <link href="/css/common.css" rel="stylesheet" />
+        <link href="/src/output.css" rel="stylesheet" />
+        <link href="/css/style.css" rel="stylesheet" />
+        <link href="https://unpkg.com/swiper/swiper-bundle.min.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div id="header"></div>
+        <main class="pt-15 lg:pt-20">
+            <div class="swiper main-swiper relative">
+                <div class="swiper-wrapper">
+                    <!-- 슬라이드 1 -->
+                    <div class="swiper-slide">
+                        <a class="main-banner-link block w-full overflow-hidden" href="#">
+                            <picture>
+                                <source
+                                    media="(min-width: 1024px)"
+                                    srcset="/assets/images/main/visual-desktop-01.png"
+                                />
+
+                                <img
+                                    src="/assets/images/main/visual-mobile-01.png"
+                                    alt="2026 시요일 프로모션"
+                                    class="block h-auto w-full"
+                                />
+                            </picture>
+                        </a>
+                    </div>
+                    <!-- 슬라이드 2 -->
+                    <div class="swiper-slide">
+                        <a class="main-banner-link block w-full overflow-hidden" href="#">
+                            <img
+                                alt="2026 더책 프로모션"
+                                class="block h-auto w-full lg:hidden"
+                                src="/assets/images/main/visual-mobile-02.png"
+                            />
+                            <img
+                                alt="2026 더책 프로모션"
+                                class="hidden h-auto w-full lg:block"
+                                src="/assets/images/main/visual-desktop-02.png"
+                            />
+                        </a>
+                    </div>
+                    <!-- 슬라이드 3 -->
+                    <div class="swiper-slide">
+                        <a class="main-banner-link block w-full overflow-hidden" href="#">
+                            <img
+                                alt="2026 큰글자도서 라이브러리 프로모션"
+                                class="block h-auto w-full lg:hidden"
+                                src="/assets/images/main/visual-mobile-03.png"
+                            />
+                            <img
+                                alt="2026 큰글자도서 라이브러리 프로모션"
+                                class="hidden h-auto w-full lg:block"
+                                src="/assets/images/main/visual-desktop-03.png"
+                            />
+                        </a>
+                    </div>
+                    <!-- 슬라이드 4 -->
+                    <div class="swiper-slide">
+                        <a class="main-banner-link block w-full overflow-hidden" href="#">
+                            <img
+                                alt="모두가 즐거운 독서생활"
+                                class="block h-auto w-full lg:hidden"
+                                src="/assets/images/main/visual-mobile-04.png"
+                            />
+                            <img
+                                alt="모두가 즐거운 독서생활"
+                                class="hidden h-auto w-full lg:block"
+                                src="/assets/images/main/visual-desktop-04.png"
+                            />
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 슬라이드 조정 -->
+                <div
+                    class="pointer-events-none absolute bottom-6 left-1/2 z-20 flex w-[calc(100%-40px)] -translate-x-1/2 items-center justify-between lg:bottom-20 lg:w-[calc(100%-80px)] lg:max-w-300 lg:px-15 xl:w-[calc(100%-330px)] xl:px-24"
+                >
+                    <!-- 페이지 정보 -->
+                    <div
+                        class="pointer-events-auto flex items-center rounded-full bg-white/60 px-4 py-2 text-lg font-semibold lg:px-3 lg:py-1 lg:text-xs"
+                    >
+                        <span class="swiper-current">--</span>
+
+                        <span class="text-black-400 mx-1.5" aria-hidden="true">&middot;</span>
+
+                        <span class="swiper-total text-black-400">--</span>
+                    </div>
+
+                    <!-- 이전 / 다음 -->
+                    <div class="pointer-events-auto flex items-center gap-5 lg:gap-3">
+                        <button
+                            type="button"
+                            class="main-prev flex-center size-10 lg:size-7"
+                            aria-label="이전 슬라이드"
+                        >
+                            <i data-lucide="chevron-left" class="size-8 lg:size-5"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="main-next flex-center size-10 lg:size-7"
+                            aria-label="다음 슬라이드"
+                        >
+                            <i data-lucide="chevron-right" class="size-8 lg:size-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 퀵메뉴 -->
+            <nav
+                aria-label="콘텐츠 바로가기"
+                class="relative z-20 border-b border-orange-500 py-7.5 lg:-mt-17.75 lg:border-b-0 lg:py-0"
+            >
+                <ul
+                    class="lg:border-orange-550 mx-auto grid w-[calc(100%-40px)] max-w-315 grid-cols-2 overflow-hidden bg-white lg:w-[calc(100%-80px)] lg:grid-cols-[1.3fr_1fr_1.05fr_1.1fr] lg:rounded-full lg:border"
+                >
+                    <!-- 1 -->
+                    <li class="quick-menu-item">
+                        <a class="quick-menu-link" href="#">
+                            <!-- 수정 필요 <span> 태그 내부에는 <span>이 들어가면 안됨 -->
+                            <span class="quick-icon-box flex-center shrink-0">
+                                <span class="quick-icon quick-icon-book z-10"></span>
+                            </span>
+
+                            <span class="quick-menu-text">큰글자도서 라이브러리</span>
+                        </a>
+                    </li>
+                    <!-- 2 -->
+                    <li class="quick-menu-item">
+                        <a class="quick-menu-link" href="#">
+                            <span class="quick-icon-box flex-center shrink-0">
+                                <span class="quick-icon quick-icon-thebook z-10"></span>
+                            </span>
+                            <span class="quick-menu-text">더책 도서목록</span>
+                        </a>
+                    </li>
+                    <!-- 3 -->
+                    <li class="quick-menu-item">
+                        <a class="quick-menu-link" href="#">
+                            <span class="quick-icon-box flex-center shrink-0">
+                                <span class="quick-icon quick-icon-poem z-10"></span>
+                            </span>
+                            <span class="quick-menu-text">시요일 시집목록</span>
+                        </a>
+                    </li>
+                    <!-- 4 -->
+                    <li class="quick-menu-item">
+                        <a class="quick-menu-link" href="#">
+                            <span class="quick-icon-box flex-center shrink-0">
+                                <span class="quick-icon quick-icon-order z-10"></span>
+                            </span>
+                            <span class="quick-menu-text">견적 및 주문 안내</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- 참여 출판사 -->
+            <section class="bg-white pt-8 pb-14 lg:pt-16 lg:pb-28">
+                <div class="mx-auto w-[calc(100%-40px)] max-w-330">
+                    <!-- 타이틀 -->
+                    <h2 class="publisher-title font-bold lg:text-2xl lg:leading-[1.4]">참여 출판사</h2>
+                    <!-- 참여 출판사 swiper -->
+                    <div class="relative mt-6 lg:mt-10">
+                        <div class="swiper publisher-swiper">
+                            <div class="swiper-wrapper" id="publisherWrapper"></div>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="publisher-prev border-black-800/10 absolute top-1/2 left-0 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-white text-orange-500"
+                            aria-label="이전 출판사"
+                        >
+                            <i data-lucide="chevron-left" class="size-5 text-orange-500"></i>
+                        </button>
+
+                        <button
+                            type="button"
+                            class="publisher-next border-black-800/10 absolute top-1/2 right-0 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border bg-white text-orange-500"
+                            aria-label="다음 출판사"
+                        >
+                            <i data-lucide="chevron-right" class="size-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- 참여 출판사 페이지 -->
+                    <div class="mt-8 text-center">
+                        <span
+                            class="inline-flex rounded-full bg-gray-100 px-3 py-1 text-[14px] leading-[1.6] font-bold"
+                        >
+                            <span class="publisher-current text-black-700">1</span>
+
+                            <span class="text-black-700/50">
+                                <span class="mx-1">/</span>
+                                <span class="publisher-total">1</span>
+                            </span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <div id="footer"></div>
+        <!-- Swiper -->
+        <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+        <!-- Lucide -->
+        <script src="https://unpkg.com/lucide@latest"></script>
+        <!-- Custom JS -->
+        <script src="/js/script.js"></script>
+        <script src="/js/main.js"></script>
+    </body>
+</html>

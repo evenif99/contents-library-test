@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- 
+        1. viewport -> 브라우저가 웹페이지를 보여주는 영역
+        2. <meta name="viewport" content="width=device-width, initial-scale=1.0"> -> "페이지의 viewprot 너비를 기기 화면 너비에 맞추고, 처음에는 1배 배율로 보여줄 것"
+        -->
+
+        <title>연혁 관리</title>
+
+        <link rel="stylesheet" href="../src/output.css" />
+    </head>
+
+    <body class="bg-gray-100">
+        <div class="min-h-screen">
+            <!-- 세로 높이를 화면에 맞춤 -->
+
+            <header class="flex h-16 items-center justify-between bg-white px-6">
+                <!-- 상단 왼쪽 영역-->
+                <nav class="text-sm text-gray-500">홈페이지 관리 > 팝업 관리</nav>
+
+                <!-- 상단 오른쪽 영역-->
+                <div class="flex items-center gap-3">
+                    <!-- 알림 버튼 -->
+                    <button type="button" class="flex items-center justify-center" aria-label="알림">
+                        <i data-lucide="bell" class="h-5 w-5"></i>
+                    </button>
+
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="circle-user-round" class="h-6 w-6 text-gray-300"></i>
+
+                        <span class="text-sm">홍길동 관리자</span>
+
+                        <!-- 아래 화살표 버튼 -->
+                        <button type="button" class="flex items-center justify-center" aria-label="추가 메뉴">
+                            <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-6">
+                <h1 class="mb-6 text-2xl font-bold">연혁 관리</h1>
+
+                <section class="rounded-lg bg-white p-6">
+                    <!-- 연혁 관리 카드 -->
+                    <h2 class="mb-6 text-xl font-semibold">2026</h2>
+
+                    <div class="mb-6 flex items-center justify-between">
+                        <label class="flex items-center gap-2 text-sm">
+                            <input type="checkbox" />
+
+                            <span>
+                                선택
+                                <span class="text-blue-500">0</span>
+                                개
+                            </span>
+                        </label>
+
+                        <div class="flex gap-2">
+                            <button type="button" class="rounded bg-gray-100 px-4 py-2 text-sm text-gray-400">
+                                선택 삭제
+                            </button>
+
+                            <button type="button" class="rounded bg-blue-500 px-4 py-2 text-sm text-white">
+                                등록하기
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 월 목록 -->
+                    <div class="grid grid-cols-4 gap-4">
+                        <!-- 12월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">12월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 11월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">10월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 10월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">9월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 9월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">8월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 8월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">7월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 8월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">6월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 8월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">5월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+
+                        <!-- 8월 -->
+                        <div class="flex items-center justify-between rounded-lg border border-gray-200 p-5">
+                            <label class="flex items-center gap-3">
+                                <input type="checkbox" />
+
+                                <span class="font-medium">4월</span>
+                            </label>
+
+                            <button type="button" class="text-sm">수정</button>
+                        </div>
+                    </div>
+
+                    <!-- 하단 영역 -->
+                    <div class="relative mt-6 flex items-center justify-center">
+                        <!-- 뒤로 가기 -->
+                        <button
+                            type="button"
+                            class="absolute left-0 rounded border border-gray-200 bg-white px-4 py-2 text-sm"
+                        >
+                            뒤로 가기
+                        </button>
+
+                        <!-- 페이지네이션 -->
+                        <nav class="flex items-center gap-1" aria-label="페이지 이동">
+                            <button type="button">&lt;</button>
+                            <button type="button">1</button>
+                            <button type="button">2</button>
+                            <button type="button">&gt;</button>
+                        </nav>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <script src="https://unpkg.com/lucide#latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>

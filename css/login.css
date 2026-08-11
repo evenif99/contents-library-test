@@ -1,0 +1,225 @@
+/* ============
+    1. 전체 기본 설정
+============ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    min-width: 1000px;
+    font-family: "Pretendard", sans-serif;
+}
+
+/* ============
+    2. 전체 페이지 -  Grid
+============ */
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 40% 60%;
+}
+
+/* ============
+    3. 왼쪽 로그인 영역 - Flex
+============ */
+
+.login-section {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* ============
+    4. 로그인 박스
+============ */
+
+.login-box {
+    width: min(338px, 70%);
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============
+    5. LOGO
+============ */
+
+.logo {
+    width: 100%;
+    margin: 0 0 52px;
+
+    text-align: center;
+
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+
+    color: #3395ff;
+}
+
+/* ============
+    6. 로그인 Form
+============ */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.input-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ============
+    7. input 하나를 감싸는 영역
+============ */
+
+.input-group {
+    width: 100%;
+}
+
+/* ============
+    etc. 아이콘 할당
+============ */
+
+.input-wrapper {
+    width: 100%;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.input-icon {
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0; /* 영역 보장 */
+
+    color: #c5c5c5;
+}
+
+/* ============
+    8. label
+============ */
+
+.input-label {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+/* ============
+    9. input
+============ */
+
+.login-input {
+    flex: 1; /* 나머지 영역에 flex: 1 <-> flex-shirink:0과 함께 공부  */
+
+    height: 40px;
+
+    padding: 0 12px;
+
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+    background: transparent;
+}
+
+.login-input::placeholder {
+    color: #c5c5c5;
+}
+
+/* ============
+    10. 로그인 버튼
+============ */
+
+.login-button {
+    width: 100%;
+    height: 40px;
+
+    border: none;
+    border-radius: 4px;
+
+    background-color: #3366ff;
+    color: white;
+
+    cursor: pointer;
+}
+
+/* ============
+    11. 오른쪽 이미지 영역
+============ */
+
+.image-section {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+/* ============
+    12. 이미지
+============ */
+
+.login-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+
+    color: #3395ff;
+}
+
+/* ============
+    13. 비밀번호 활성화 토글
+============ */
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+    background: none;
+
+    color: #c5c5c5;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+.password-toggle svg {
+    width: 18px;
+    height: 18px;
+}

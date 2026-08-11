@@ -1,0 +1,154 @@
+/* 사이트 전체 공통(폰트, reset, 기본태그) 설정 */
+
+/*===========================================================================
+폰트
+============================================================================*/
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 100;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Thin.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 200;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-ExtraLight.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 300;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Light.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 400;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Regular.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 500;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Medium.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 600;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-SemiBold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 700;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Bold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 800;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 900;
+    font-style: normal;
+    src: url("../assets/fonts/Pretendard-Black.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "xeicon";
+    src: url("../assets/fonts/xeicon.woff2") format("woff2");
+    font-display: swap;
+}
+
+/*===========================================================================
+CSS 초기화
+============================================================================*/
+@layer base {
+    /* Tailwind의 base 레이어에 해당 CSS 추가 */
+    * {
+        background-repeat: no-repeat; /* 브라우저 배경 화면 반복 막음 */
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        /* 사이트 전체의 기본 글자 스타일 지정 */
+        line-height: 1.5;
+        font-family: "Pretendard", sans-serif;
+        font-size: 16px;
+        word-break: keep-all;
+        color: #202020;
+
+        /* 폰트 렌더링 최적화 (Mac/iOS) */
+        -webkit-font-smoothing: antialiased; /* macOS/iOS 계열에서 폰트를 부드럽게 렌더링*/
+        -moz-osx-font-smoothing: grayscale; /* Mozilla/Firefox계열의 macOS환경에서 폰트 렌더링을 조정 */
+
+        /* 모바일 브라우저 터치 하이라이트 제거 */
+        -webkit-tap-highlight-color: transparent;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        line-height: 1.25; /* 모든 제목 태그의 줄 간격 줄임 */
+    }
+    label {
+        cursor: pointer; /* label에 마우스 올렸을 때 손가락 모양 커서 표시 */
+    }
+    a {
+        display: block; /* 모든 <a>(anchor) 태그를 block 요소처럼 사용 */
+    }
+    textarea {
+        resize: none; /* 사용자의 textarea 직접적인 크기변경 막음 */
+    }
+    input,
+    textarea,
+    select,
+    button {
+        font-family: inherit; /* inherit: 부모가 사용하는 값을 그대로 물려받음 */
+    }
+    button {
+        cursor: pointer; /* button에 마우스 올렸을 때 손가락 모양 커서 표시 */
+    }
+    .xeicon {
+        /* XEIcon 아이콘 폰트 전용 설정 */
+        font-family: "xeicon";
+        font-style: normal;
+        line-height: 1; /* 아이콘 주변의 불필요한 줄 간격을 줄임 */
+    }
+    .ck-content :is(h1, h2, h3, h4, h5, h6, ul, ol, li, a) {
+        /* :is() : 여러 선택자를 묶어 쓰는 CSS 문법 */
+        /* CKEditor 콘텐츠 영역 설정 */
+        all: revert; /* 원래 브라우저 스타일에 가깝게 되돌림 */
+    }
+    .flex-center {
+        /* Flex 중앙정렬을 하나의 클래스로 제작 */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .popupSwiper {
+        /* Swiper 라이브러리의 페이지네이션 점 색상 변경 */
+        .swiper-pagination {
+            .swiper-pagination-bullet {
+                background: var(
+                    --color-primary-700
+                ) !important; /* CSS 변수, 프로젝트 전체의 Primary Color를 한 곳에서 관리 가능 */ /* !important: 기존 CSS보다 강하게 우선 적용, 남발 시 CSS 우선순위 관리가 어려워짐 */
+            }
+        }
+    }
+}

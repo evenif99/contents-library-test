@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>동영상/이미지 갤러리 관리</title>
+
+        <link rel="stylesheet" href="/css/common.css" />
+
+        <link rel="stylesheet" href="/src/output.css" />
+    </head>
+
+    <body class="bg-[#f7f9f8]">
+        <main class="min-h-screen p-8">
+            <section class="flex items-center justify-between">
+                <h1 class="text-[32px] font-medium">동영상/이미지 갤러리 관리</h1>
+
+                <div class="flex gap-2">
+                    <button
+                        type="button"
+                        class="rounded bg-[#F0F0F0] px-4 py-2 text-[#C0C0C0] transition-colors hover:bg-gray-400"
+                    >
+                        선택 삭제
+                    </button>
+
+                    <a href="#" class="rounded bg-[#1677FF] px-4 py-2 text-white transition-colors hover:bg-blue-600">
+                        게시물 등록
+                    </a>
+                </div>
+            </section>
+
+            <!-- 갤러리 카드 -->
+            <section class="mt-6 rounded-xl bg-white p-6">
+                <!-- 상단 바 -->
+                <div class="flex items-center justify-between">
+                    <!-- 왼쪽 영역 -->
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="select-all" class="h-4 w-4 accent-blue-500" />
+
+                        <label for="select-all" class="font-medium">
+                            선택
+                            <strong class="text-[#3395FF]">0</strong>
+                            개
+                        </label>
+                    </div>
+
+                    <!-- 오른쪽 영역 -->
+                    <div class="flex items-center gap-2">
+                        <div class="relative w-70">
+                            <label for="gallery-search" class="sr-only">
+                                <!-- sr-only: 화면에서는 숨기고 스크린 리더만 읽을 수 있게 하는 클래스-->
+                            </label>
+                            <input
+                                type="search"
+                                placeholder="제목 검색"
+                                class="h-10 w-70 rounded-md border border-[#EFEFEF] px-3 text-sm"
+                            />
+                            <i
+                                data-lucide="search"
+                                class="absolute top-1/2 right-3 size-5 -translate-y-1/2 text-black"
+                            ></i>
+                        </div>
+
+                        <select class="h-10 w-40 rounded-md border border-[#EFEFEF] py-2 pr-2 pl-3">
+                            <option>8개씩 보기</option>
+                            <option>16개씩 보기</option>
+                            <option>24개씩 보기</option>
+                        </select>
+                    </div>
+                </div>
+
+                <ul class="mt-6 grid grid-cols-4 gap-4">
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 고정 배지 -->
+                            <span
+                                class="text-medium absolute top-4 right-4 z-10 flex h-[30px] items-center rounded-[100px] bg-[#0077FF] px-3 py-1 text-sm font-medium text-white"
+                            >
+                                고정
+                            </span>
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                                <!-- alt: 이미지를 볼 수 없을 때 대신 전달할 대체 텍스트 -->
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button
+                                        type="button"
+                                        aria-label="위로 이동"
+                                        class="flex-center size-7 cursor-default rounded-full border border-[#000000]/30 text-[#000000]/30"
+                                    >
+                                        ↑
+                                    </button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 고정 배지 -->
+                            <span
+                                class="text-medium absolute top-4 right-4 z-10 flex h-[30px] items-center rounded-[100px] bg-[#0077FF] px-3 py-1 text-sm font-medium text-white"
+                            >
+                                고정
+                            </span>
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="gallery-card">
+                        <!-- 이미지 영역 -->
+                        <div class="relative aspect-square bg-[#F1F6FF]">
+                            <!-- 체크박스 -->
+                            <input type="checkbox" class="absolute top-4 left-4 z-10 size-4 accent-blue-500" />
+
+                            <!-- 이미지 -->
+                            <div class="flex-center size-full">
+                                <img src="/assets/images/image-card.png" alt="" class="size-full object-cover" />
+                            </div>
+                        </div>
+
+                        <!-- 카드 정보 -->
+                        <div class="grid grid-cols-[auto_1fr_auto] items-start gap-x-3 p-6">
+                            <!-- 1행 1열 : 순서변경-->
+
+                            <button
+                                type="button"
+                                aria-label="순서 변경"
+                                class="cursor-grab text-[#A1A2A2] active:cursor-grabbing"
+                            >
+                                ⋮⋮
+                            </button>
+
+                            <!-- 1행 2열 : 제목/날짜 -->
+                            <div>
+                                <a href="#" class="font-medium hover:underline">2025 워크샵 안내</a>
+
+                                <!-- 날짜 -->
+                                <p class="mt-2 text-black/60">2025.10.16</p>
+                            </div>
+
+                            <!-- 2행 : 수정 + 순서 버튼 -->
+                            <div class="col-start-2 col-end-4 row-start-2 mt-6 flex items-center justify-between">
+                                <!-- 수정버튼 -->
+                                <a href="#" class="col-start-2 flex items-center gap-1 self-center hover:underline">
+                                    <i data-lucide="pencil-line" class="size-4"></i>
+                                    <span>수정</span>
+                                </a>
+
+                                <!-- 순서 버튼 -->
+                                <div class="flex items-center gap-[6px]">
+                                    <button type="button" aria-label="위로 이동" class="order-button">↑</button>
+
+                                    <button type="button" aria-label="위로 이동" class="order-button">↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- 페이지네이션 -->
+                <nav class="flex-center mt-6">
+                    <ul class="flex gap-2">
+                        <li>
+                            <a
+                                href="#"
+                                class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 hover:bg-gray-100"
+                            >
+                                <
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="#"
+                                class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 transition-colors hover:border-black hover:bg-black hover:text-white"
+                            >
+                                1
+                            </a>
+                            <!-- transition-colors : 부드러운 색 전환 애니메이션 효과를 제공하는 클래스-->
+                        </li>
+
+                        <li>
+                            <a
+                                href="#"
+                                class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 transition-colors hover:border-black hover:bg-black hover:text-white"
+                            >
+                                2
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="#"
+                                class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 hover:bg-gray-100"
+                            >
+                                >
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+        </main>
+        <script src="https://unpkg.com/lucide#latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>

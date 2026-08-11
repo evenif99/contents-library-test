@@ -1,0 +1,87 @@
+<header class="site-header fixed top-0 left-0 z-500 w-full bg-white">
+    <div class="mx-auto flex h-15 w-[calc(100%-40px)] max-w-300 items-center justify-between lg:h-20">
+        <!-- 로고 -->
+        <h1 class="w-27.5 lg:w-35">
+            <a href="#" aria-label="콘텐츠 라이브러리 홈">
+                <img src="/assets/images/logo/logo.png" alt="콘텐츠 라이브러리" class="h-auto w-full" />
+            </a>
+        </h1>
+
+        <!-- 데스크탑 메뉴 -->
+        <nav class="hidden lg:block" aria-label="주요 메뉴">
+            <ul class="flex items-center gap-6 font-medium whitespace-nowrap xl:gap-10">
+                <li><a href="#">콘텐츠 라이브러리</a></li>
+                <li><a href="#">큰글자도서 라이브러리</a></li>
+                <li><a href="#">더책</a></li>
+                <li><a href="#">시요일</a></li>
+                <li><a href="#">견적 및 주문</a></li>
+                <li><a href="#">공지사항</a></li>
+            </ul>
+        </nav>
+
+        <!-- 모바일 메뉴 버튼 -->
+        <button
+            type="button"
+            id="menuButton"
+            class="flex-center size-8 lg:hidden"
+            aria-label="메뉴 열기"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+        >
+            <i data-lucide="menu" class="size-6"></i>
+        </button>
+    </div>
+
+    <!-- 모바일 햄버거 메뉴 -->
+    <nav
+        id="mobileMenu"
+        class="absolute top-full left-0 max-h-0 w-full overflow-hidden bg-white opacity-0 transition-all duration-300 ease-out lg:hidden"
+        aria-label="모바일 메뉴"
+    >
+        <!-- 모바일 메뉴의 absolute 기준점은 header의 fixed-->
+        <ul class="mx-auto w-[calc(100%-40px)] pb-10">
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>콘텐츠 라이브러리</span>
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>큰글자도서 라이브러리</span>
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>더책</span>
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>시요일</span>
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>견적 및 주문</span>
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+
+            <li class="border-black-700/10 border-b">
+                <a href="#" class="flex min-h-14.5 items-center justify-between px-1 font-medium">
+                    <span>공지사항</span>
+
+                    <i data-lucide="chevron-down" class="size-5 shrink-0"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>

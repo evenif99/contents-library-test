@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>자료실 관리</title>
+
+        <link rel="stylesheet" href="/css/common.css" />
+
+        <link rel="stylesheet" href="/src/output.css" />
+    </head>
+
+    <body class="bg-[#f7f9f8]">
+        <main class="min-h-screen p-4 md:p-6 lg:p-8">
+            <section class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <h1 class="text-2xl font-medium md:text-[32px]">자료실 관리</h1>
+
+                <div class="flex flex-wrap gap-3">
+                    <button
+                        type="button"
+                        class="rounded bg-[#F0F0F0] px-4 py-2 text-[#C0C0C0] transition-colors hover:bg-gray-400"
+                    >
+                        선택삭제
+                    </button>
+
+                    <a href="#" class="rounded bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-500">
+                        자료 등록
+                    </a>
+                </div>
+            </section>
+
+            <!-- 자료실 카드 -->
+            <section class="mt-6 rounded-xl bg-white p-4 md:p-6 lg:p-8">
+                <!-- 게시물 정보 -->
+                <section class="flex items-center justify-between">
+                    <p>
+                        총 게시물
+                        <strong class="text-[#3395FF]">12</strong>
+                        개
+                    </p>
+                    <div>
+                        <label for="page-size" class="sr-only">페이지당 게시물 개수</label>
+                        <select
+                            id="page-size"
+                            name="page-size"
+                            class="h-10 w-40 rounded-md border border-[#EFEFEF] py-2 pr-2 pl-3"
+                        >
+                            <option value="8">8개씩 보기</option>
+                            <option value="16">16개씩 보기</option>
+                            <option value="24">24개씩 보기</option>
+                        </select>
+                    </div>
+                </section>
+
+                <!-- 게시판 -->
+                <div class="mt-4 overflow-x-auto">
+                    <div class="min-w-[760px] border-t border-[#EFEFEF]">
+                        <!--header-->
+                        <div class="table-li">
+                            <span class="text-center">순서</span>
+
+                            <input type="checkbox" />
+
+                            <span class="text-center">공지</span>
+
+                            <span>제목</span>
+
+                            <span class="col-start-6 text-center">관리</span>
+                        </div>
+
+                        <!--list-->
+                        <ul>
+                            <li class="table-li">
+                                <span class="flex-center cursor-grab text-center text-[#A1A2A2]">
+                                    <i data-lucide="grip-vertical" class="size-5" stroke-width="1"></i>
+                                </span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    홈페이지 리뉴얼 오픈 및 주요 서비스 이용 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button
+                                        type="button"
+                                        aria-label="위로 이동"
+                                        class="flex-center size-6 cursor-default rounded-full border border-black/30 text-black/30"
+                                    >
+                                        ↑
+                                    </button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    보다 편리한 서비스 제공을 위한 시스템 점검 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    개인정보처리방침 및 서비스 이용약관 개정 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    고객센터 운영시간 및 문의 접수 방법 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    자료실 콘텐츠 업데이트 및 신규 자료 등록 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    서비스 이용 편의성 향상을 위한 기능 개선 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    원활한 서비스 이용을 위한 브라우저 권장 환경 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+
+                            <li class="table-li">
+                                <span class="text-center text-[#A1A2A2]">⋮⋮</span>
+
+                                <div class="flex-center">
+                                    <input type="checkbox" />
+                                </div>
+
+                                <span class="text text-center font-normal text-[#3395FF]">Y</span>
+
+                                <a href="#" class="hover transition-colors hover:text-black">
+                                    홈페이지 이용 중 자주 묻는 질문 및 문의 방법 안내
+                                </a>
+
+                                <div class="flex-center gap-2">
+                                    <button type="button" aria-label="위로 이동" class="button-li">↑</button>
+
+                                    <button type="button" aria-label="아래로 이동" class="button-li">↓</button>
+                                </div>
+
+                                <a href="#" class="text-center text-[#1677FF] hover:underline">수정</a>
+                            </li>
+                        </ul>
+
+                        <!-- 페이지네이션 -->
+                        <nav class="flex-center mt-6">
+                            <ul class="flex gap-2">
+                                <li>
+                                    <a
+                                        href="#"
+                                        class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 hover:bg-gray-100"
+                                    >
+                                        <
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a
+                                        href="#"
+                                        class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 transition-colors hover:border-black hover:bg-black hover:text-white"
+                                    >
+                                        1
+                                    </a>
+                                    <!-- transition-colors : 부드러운 색 전환 애니메이션 효과를 제공하는 클래스-->
+                                </li>
+
+                                <li>
+                                    <a
+                                        href="#"
+                                        class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 transition-colors hover:border-black hover:bg-black hover:text-white"
+                                    >
+                                        2
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a
+                                        href="#"
+                                        class="flex-center size-8 rounded border border-[#EFEFEF] text-black/40 hover:bg-gray-100"
+                                    >
+                                        >
+                                    </a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="https://unpkg.com/lucide#latest"></script>
+        <script>
+            lucide.createIcons();
+        </script>
+    </body>
+</html>
